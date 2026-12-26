@@ -1,0 +1,29 @@
+[general]
+name = "sm86-imma-audio-sparse-kernels"
+license = "Apache-2.0"
+backends = ["cuda"]
+
+[torch]
+universal = false
+py = ["3.10", "3.11", "3.12", "3.13"]
+
+[kernel.sm86_imma_audio_sparse]
+backend = "cuda"
+depends = ["torch"]
+src = [
+    "csrc/cortex_kernels.cuh",
+    "csrc/cortex_kernels.cu",
+    "csrc/cortex_capi.cu",
+    "csrc/lfm3_imma_gemm_smallm.cuh",
+    "csrc/lfm3_imma_lmhead_argmax.cuh",
+    "csrc/lfm3_imma_kernels_v3.cuh",
+    "csrc/imma_capi.cu",
+    "csrc/fish_dac_sm86.cu",
+    "csrc/fish_w4a16_gemv_capi.cu",
+    "csrc/asr_fa_sm86.cu",
+    "csrc/asr_ops_sm86.cu",
+    "csrc/fastconformer_sm86_kernels.cu",
+    "csrc/whisper_sm86_kernels.cu",
+    "csrc/sp24_sm86_capi.cu",
+]
+cuda-capabilities = ["8.0", "8.6", "8.9", "9.0", "12.0"]

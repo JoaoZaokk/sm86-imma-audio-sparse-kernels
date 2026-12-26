@@ -1,0 +1,18 @@
+{
+  "id": "sm86-imma-audio-sparse-kernels-v1-torch-cuda",
+  "name": "sm86-imma-audio-sparse-kernels",
+  "version": 1,
+  "license": "Apache-2.0",
+  "upstream": null,
+  "python-depends": [],
+  "backend": {
+    "type": "cuda",
+    "archs": [
+      "8.0",
+      "8.6",
+      "8.9",
+      "9.0",
+      "12.0"
+    ]
+  }
+}

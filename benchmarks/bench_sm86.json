@@ -1,0 +1,479 @@
+{
+  "device": "NVIDIA GeForce RTX 3090",
+  "compute_capability": "8.6",
+  "sm_count": 82,
+  "shared_memory_per_block_optin_bytes": 101376,
+  "torch_version": "2.15.0+cu132",
+  "cuda_runtime": "13.2",
+  "peak_vram_allocated_mib": 215.36,
+  "total_test_time_s": 2.65,
+  "sp24_info": {
+    "available": true,
+    "device_smem_optin_bytes": 101376,
+    "bf16_smem_bytes": {
+      "256x128x64_s4": 139264,
+      "256x128x64_s2": 69632,
+      "128x128x64_s3": 76800,
+      "128x128x64_s2": 51200
+    },
+    "int_smem_bytes": {
+      "int8_128x128x128_s3": 79872,
+      "int8_128x128x128_s2": 53248,
+      "int4_128x128x256_s3": 79872,
+      "int4_128x128x256_s2": 53248
+    },
+    "int_params": {
+      "int8_128x128x128_s3": [
+        2,
+        16,
+        4,
+        8
+      ],
+      "int8_128x128x128_s2": [
+        2,
+        16,
+        4,
+        8
+      ],
+      "int4_128x128x256_s3": [
+        2,
+        32,
+        4,
+        4
+      ],
+      "int4_128x128x256_s2": [
+        2,
+        32,
+        4,
+        4
+      ]
+    }
+  },
+  "summary": {
+    "total": 52,
+    "passed": 51,
+    "skipped_exceeds_smem": 1
+  },
+  "results": [
+    {
+      "family": "imma",
+      "kernel": "imma_s8_gemm_64x64_sk1_rfwht2048",
+      "shape": "M=128,N=2048,K=2048",
+      "status": "PASS",
+      "exact_max_abs_diff": 0.0,
+      "cosine_vs_bf16": 0.99993,
+      "latency_ms": 0.02501,
+      "effective_tops": 42.94
+    },
+    {
+      "family": "imma",
+      "kernel": "imma_s4_gemm_64x64_sk1_rfwht2048",
+      "shape": "M=128,N=2048,K=2048",
+      "status": "PASS",
+      "exact_max_abs_diff": 0.0,
+      "cosine_vs_bf16": 0.977811,
+      "latency_ms": 0.01573,
+      "effective_tops": 68.27
+    },
+    {
+      "family": "imma",
+      "kernel": "imma_s8_gemm_64x64_tail_sk2",
+      "shape": "M=73,N=1024,K=512",
+      "status": "PASS",
+      "exact_max_abs_diff": 0.0
+    },
+    {
+      "family": "imma",
+      "kernel": "imma_s4_gemm_64x64_tail_sk2",
+      "shape": "M=73,N=1024,K=512",
+      "status": "PASS",
+      "exact_max_abs_diff": 0.0
+    },
+    {
+      "family": "imma",
+      "kernel": "imma_lmhead_argmax_s8",
+      "shape": "M=135,N_act=16111/16384,K=2048",
+      "status": "PASS",
+      "exact_id_mismatches": 0,
+      "latency_ms": 0.68561,
+      "effective_tops": 13.21
+    },
+    {
+      "family": "imma",
+      "kernel": "imma_lmhead_argmax_s4",
+      "shape": "M=135,N_act=16111/16384,K=2048",
+      "status": "PASS",
+      "exact_id_mismatches": 0,
+      "latency_ms": 0.43186,
+      "effective_tops": 20.98
+    },
+    {
+      "family": "imma",
+      "kernel": "imma_shortconv7_prefill_2048",
+      "shape": "L=128,D=2048,K=7",
+      "status": "PASS",
+      "max_abs_diff": 0.00195,
+      "latency_ms": 0.01763
+    },
+    {
+      "family": "imma",
+      "kernel": "imma_shortconv7_decode_ring_2048_bf16",
+      "shape": "B=8,D=2048,K=7",
+      "status": "PASS",
+      "max_abs_diff": 0.00391
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_flash_attn_varlen_d32_alibi_f32",
+      "shape": "cu=[0, 37, 110, 174],H=12,D=32",
+      "status": "PASS",
+      "max_abs_diff": 0.00024,
+      "latency_ms": 0.06408
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_flash_attn_varlen_d64_f16",
+      "shape": "cu=[0, 37, 110, 174],H=16,D=64",
+      "status": "PASS",
+      "max_abs_diff": 0.00014,
+      "latency_ms": 0.02202
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_flash_attn_varlen_d256_swa_bf16",
+      "shape": "cu=[0, 37, 110, 174],Hq=4,Hkv=2,D=256,swa=64",
+      "status": "PASS",
+      "max_abs_diff": 0.00055,
+      "latency_ms": 0.02527
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_flash_attn_varlen_d512_global_bf16",
+      "shape": "cu=[0, 37, 110, 174],Hq=4,Hkv=1,D=512",
+      "status": "PASS",
+      "max_abs_diff": 0.0006,
+      "latency_ms": 0.03316
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_gemm_f16_epi_bias_f16",
+      "shape": "M=256,N=1024,K=1024",
+      "status": "PASS",
+      "max_abs_diff": 0.003801,
+      "latency_ms": 0.05241,
+      "effective_tflops": 10.24
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_gemm_f16_epi_bias_gelu_f16",
+      "shape": "M=256,N=1024,K=1024",
+      "status": "PASS",
+      "max_abs_diff": 0.002534,
+      "latency_ms": 0.05593,
+      "effective_tflops": 9.6
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_gemm_f16_epi_bias_f32",
+      "shape": "M=256,N=1024,K=1024",
+      "status": "PASS",
+      "max_abs_diff": 2.7e-05,
+      "latency_ms": 0.04819,
+      "effective_tflops": 11.14
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_gemm_bf16_smallm_splitk_sm86",
+      "shape": "M=32,N=512,K=1024",
+      "status": "PASS",
+      "max_abs_diff": 0.01562,
+      "latency_ms": 0.14475
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_gemm_q8_0_soa_smallm_splitk_sm86",
+      "shape": "M=32,N=512,K=1024",
+      "status": "PASS",
+      "max_abs_diff": 0.02532,
+      "latency_ms": 0.01018
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_rmsnorm_bf16",
+      "shape": "64x512",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_geglu_bf16",
+      "shape": "64x1024",
+      "status": "PASS",
+      "max_abs_diff": 0.02799
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_geglu_f32_to_f16",
+      "shape": "64x1024",
+      "status": "PASS",
+      "max_abs_diff": 0.00326
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_res_layernorm_f32_to_f16_d384",
+      "shape": "64x384",
+      "status": "PASS",
+      "max_abs_diff": 2e-06
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_res_layernorm_f32_to_f16_d1024",
+      "shape": "64x1024",
+      "status": "PASS",
+      "max_abs_diff": 1e-06
+    },
+    {
+      "family": "cortex",
+      "kernel": "cortex_postnorm_res_prenorm_bf16",
+      "shape": "64x512",
+      "status": "PASS",
+      "max_abs_diff": 0.02977
+    },
+    {
+      "family": "fish_tts",
+      "kernel": "fish_dac_snake1d_bf16x2",
+      "shape": "B=2,C=256,T=4096",
+      "status": "PASS",
+      "max_abs_diff": 0.015619,
+      "latency_ms": 0.02167,
+      "bandwidth_gbps": 387.1
+    },
+    {
+      "family": "fish_tts",
+      "kernel": "fish_dac_snake1d_bf16_scalar",
+      "shape": "B=2,C=256,T=4095",
+      "status": "PASS",
+      "max_abs_diff": 0.015621,
+      "latency_ms": 0.07639,
+      "bandwidth_gbps": 109.8
+    },
+    {
+      "family": "fish_tts",
+      "kernel": "fish_dac_snake1d_fp16",
+      "shape": "B=2,C=256,T=4096",
+      "status": "PASS",
+      "max_abs_diff": 0.001952,
+      "latency_ms": 0.02904,
+      "bandwidth_gbps": 288.9
+    },
+    {
+      "family": "fish_tts",
+      "kernel": "fish_dac_snake1d_fp32",
+      "shape": "B=2,C=256,T=4096",
+      "status": "PASS",
+      "max_abs_diff": 2e-06,
+      "latency_ms": 0.04295,
+      "bandwidth_gbps": 390.7
+    },
+    {
+      "family": "fish_tts",
+      "kernel": "fish_w4a16_g128_gemv_m1",
+      "shape": "M=1,N=2560,K=4096",
+      "status": "PASS",
+      "max_abs_diff": 0.03906,
+      "latency_ms": 0.01206,
+      "effective_gbps": 449.3
+    },
+    {
+      "family": "fish_tts",
+      "kernel": "fish_w4a16_g128_gemv_m2",
+      "shape": "M=2,N=2560,K=4096",
+      "status": "PASS",
+      "max_abs_diff": 0.04102,
+      "latency_ms": 0.01507,
+      "effective_gbps": 360.5
+    },
+    {
+      "family": "fish_tts",
+      "kernel": "fish_w4a16_g128_gemv_m4",
+      "shape": "M=4,N=2560,K=4096",
+      "status": "PASS",
+      "max_abs_diff": 0.05469,
+      "latency_ms": 0.02251,
+      "effective_gbps": 242.6
+    },
+    {
+      "family": "asr",
+      "kernel": "fa_d64_sm86_causal0",
+      "shape": "B=2,H=8,L=128,D=64",
+      "status": "PASS",
+      "max_abs_diff": 4e-05,
+      "latency_ms": 0.01397
+    },
+    {
+      "family": "asr",
+      "kernel": "fa_d64_sm86_causal1",
+      "shape": "B=2,H=8,L=128,D=64",
+      "status": "PASS",
+      "max_abs_diff": 0.00027,
+      "latency_ms": 0.01661
+    },
+    {
+      "family": "asr",
+      "kernel": "asr_fused_add_layernorm_f16",
+      "shape": "64x512",
+      "status": "PASS",
+      "max_abs_diff": 0.00399
+    },
+    {
+      "family": "asr",
+      "kernel": "asr_fused_bias_gelu_f16",
+      "shape": "64x512",
+      "status": "PASS",
+      "max_abs_diff": 0.00142
+    },
+    {
+      "family": "asr",
+      "kernel": "asr_fused_bias_silu_f16",
+      "shape": "64x512",
+      "status": "PASS",
+      "max_abs_diff": 0.00097
+    },
+    {
+      "family": "asr",
+      "kernel": "asr_fused_layernorm_silu_f16",
+      "shape": "64x512",
+      "status": "PASS",
+      "max_abs_diff": 0.0028
+    },
+    {
+      "family": "asr",
+      "kernel": "asr_quantize_row_f16_to_s8",
+      "shape": "64x512",
+      "status": "PASS",
+      "cosine": 0.999973
+    },
+    {
+      "family": "asr",
+      "kernel": "asr_argmax_f32",
+      "shape": "N=8192",
+      "status": "PASS",
+      "exact_match": true
+    },
+    {
+      "family": "asr",
+      "kernel": "fc_relu_f16",
+      "shape": "256x256",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "family": "asr",
+      "kernel": "fc_joint_add_relu_f16",
+      "shape": "H=512",
+      "status": "PASS"
+    },
+    {
+      "family": "asr",
+      "kernel": "fc_tdt_rnnt_argmax",
+      "shape": "V=1024+5",
+      "status": "PASS",
+      "exact_match": true
+    },
+    {
+      "family": "asr",
+      "kernel": "whisper_unpack_qkv_f16",
+      "shape": "64x3x512",
+      "status": "PASS",
+      "max_abs_diff": 0.0
+    },
+    {
+      "family": "asr",
+      "kernel": "sm86_gemv_f16_f32acc",
+      "shape": "N=512,K=1024",
+      "status": "PASS",
+      "max_abs_diff": 1e-06
+    },
+    {
+      "family": "asr",
+      "kernel": "whisper_argmax_step",
+      "shape": "V=4096",
+      "status": "PASS",
+      "exact_match": true
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_bf16_256x128x64_s4",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "SKIPPED_EXCEEDS_SMEM",
+      "smem_bytes": 139264,
+      "device_smem_limit": 101376
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_bf16_256x128x64_s2",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "PASS",
+      "smem_bytes": 69632,
+      "max_abs_diff": 0.01562,
+      "latency_ms": 0.05534,
+      "dense_equiv_tflops": 38.81
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_bf16_128x128x64_s3",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "PASS",
+      "smem_bytes": 76800,
+      "max_abs_diff": 0.01562,
+      "latency_ms": 0.02931,
+      "dense_equiv_tflops": 73.28
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_bf16_128x128x64_s2",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "PASS",
+      "smem_bytes": 51200,
+      "max_abs_diff": 0.01562,
+      "latency_ms": 0.03676,
+      "dense_equiv_tflops": 58.42
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_int8_128x128x128_s3",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "PASS",
+      "exact_max_abs_diff": 0,
+      "latency_ms": 0.01942,
+      "dense_equiv_tops": 110.61
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_int8_128x128x128_s2",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "PASS",
+      "exact_max_abs_diff": 0,
+      "latency_ms": 0.0247,
+      "dense_equiv_tops": 86.95
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_int4_128x128x256_s3",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "PASS",
+      "exact_max_abs_diff": 0,
+      "latency_ms": 0.01386,
+      "dense_equiv_tops": 154.89
+    },
+    {
+      "family": "sparse24",
+      "kernel": "sp24_int4_128x128x256_s2",
+      "shape": "M=1024,N=1024,K=1024",
+      "status": "PASS",
+      "exact_max_abs_diff": 0,
+      "latency_ms": 0.01829,
+      "dense_equiv_tops": 117.42
+    }
+  ]
+}
