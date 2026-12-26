@@ -9,7 +9,7 @@ from typing import Optional
 
 import torch
 
-_PKG_DIR = Path(__file__).resolve().parent
+_PKG_DIR = Path(__file__).parent
 _MAIN_LIB_PATH = _PKG_DIR / "libsm86_imma_audio_sparse.so"
 _SP24_LIB_PATH = _PKG_DIR / "libsp24_sm86.so"
 
